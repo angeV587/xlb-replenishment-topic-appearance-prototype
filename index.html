@@ -557,7 +557,7 @@ function renderApp(host, config, state, onSelect, variant = 'app') {
 
   function sampleProducts(leafId) {
     if (Object.hasOwn(productsByLeaf, leafId)) return productsByLeaf[leafId];
-    return leafId.startsWith('local-') ? productsByLeaf.year : [];
+    return leafId.startsWith('local-appearance-') ? productsByLeaf.year : [];
   }
 
   function sampleTagProducts(tagId,candidates) {
@@ -1064,7 +1064,7 @@ function saveEditor() {
   let root=getRoot(editor.id);
   let leaf=getLeaf(editor.leafId);
   if (editor.isNew) {
-    leaf=makeLeaf("local-"+Date.now(),name,editor.icon);
+    leaf=makeLeaf("local-appearance-"+Date.now(),name,editor.icon);
     root=makeRoot(leaf);
     draft.leaves.push(leaf);
     draft.topics.push(root);
